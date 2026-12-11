@@ -68,7 +68,7 @@ print("readout max err", np.abs(y - (2 + 2 * g - b)).max(), np.abs(z - (2 + 2 * 
 # 4 · field-equation family
 s = S[0]; rep = s[:, 0] < 1
 a02 = (1 - s[rep, 0]) / (1 + s[rep, 0]); b0 = 2 * (s[rep, 1] - 1) * (1 + a02) ** 2 / a02
-fig, ax = plt.subplots(figsize=(8, 3.3))
+fig, ax = plt.subplots(figsize=(8.5, 2.7))
 ax.scatter(a02, b0, s=2, alpha=.3, c=GRY, label="universes MW* found in the 1915 data")
 xx = np.logspace(-3, 2, 200); ax.plot(xx, -8 * (1 + xx), c=MAR, lw=2, label="the family: β₀ = −8(1 + α₀²)")
 ax.set_xscale("log"); ax.set_ylim(-150, 40); ax.set_xlim(1e-3, 60)
