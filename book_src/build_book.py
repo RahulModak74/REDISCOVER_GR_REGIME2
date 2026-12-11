@@ -48,7 +48,7 @@ B.append(f'''<section class="cover"><div class="logo"><img src="logo.png"></div>
 # ---------------------------------------------------------------- the story in one page
 B.append(f'''<section class="story"><h1 style="font-size:24pt;color:var(--blue)">The story in one page</h1>
 <p class="big">In November 1915 Albert Einstein solved a 56-year-old mystery: why Mercury's orbit slowly swings around the Sun faster than Newton allows. His answer was General Relativity.</p>
-<p>We asked a different question. <b>What if Einstein had never been born?</b> Could a computer, given only the data and the physics known before 1915, find his theory on its own?</p>
+<p>We asked a different question. <b>Could the 1915 sky itself have pointed the way?</b> Given only the data and the physics known before 1915, could a computer retrace the path to his theory?</p>
 <p>We gave MW four numbers measured in 1895 and three rules everyone knew at the time. Nothing else. Here is what happened.</p>
 {tiles(("4", "numbers from 1895: all the data MW saw"), ("6π", "Einstein's Mercury formula, pulled out of computed orbits, never typed in"), ("1 family", "of Einstein-like universes that all fit the 1915 sky"), ("1 survivor", "after the 1919 eclipse and the Cassini probe: Einstein"))}
 <p><b>1 · MW found Einstein's formula.</b> It flew planets through thousands of possible universes and read the law straight off the orbits.</p>
@@ -72,7 +72,7 @@ B.append(ban("CHAPTER 1", "A planet that would not behave", "Mercury, Vulcan and
 {fig("fig/residuals.png", "Newcomb's 1895 numbers against the family MW found (Chapter 6). Mercury, Venus and Earth fit. Mars is a little off. Chapter 7 explains why that is a clue, not a problem.", 70)}
 </div></section>''')
 
-B.append(ban("CHAPTER 2", "What if Einstein had never been born?", "The challenge we set MW.") + f'''<div class="story">
+B.append(ban("CHAPTER 2", "Back to 1915", "The challenge we set MW.") + f'''<div class="story">
 <p>Einstein did not get there in one leap. In 1913 he published a first version of his theory, with Marcel Grossmann. That year he and his friend Michele Besso worked out its prediction for Mercury: about <b>18 arcseconds</b>, well short of 43. Meanwhile the Finnish physicist Gunnar Nordström had a rival theory of gravity, which predicted Mercury's orbit would swing the <i>wrong way</i>. Physics in those years was a crowd of candidate theories, and the data was slowly thinning the crowd.</p>
 <p>So here is our challenge. Take a computer back to 1915. Give it only:</p>
 <ul><li>the four numbers Newcomb measured,</li><li>the rules of physics everyone already knew,</li><li>and no General Relativity at all.</li></ul>

@@ -16,7 +16,7 @@
 
 In 1859, astronomers noticed that Mercury's orbit swings around the Sun **43 arcseconds per century** faster than Newton's gravity allows. They hunted for a hidden planet, *Vulcan*, for decades. It was never there. In November 1915 Albert Einstein solved it with General Relativity.
 
-**We asked: what if Einstein had never been born?**
+**We asked: could the 1915 sky itself have pointed the way to his theory?**
 
 ## The challenge
 
