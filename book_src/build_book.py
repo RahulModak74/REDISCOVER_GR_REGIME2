@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Rediscovering General Relativity -- the MW story (Regime 2).
-Build (from this folder):  python3 make_figs.py && python3 build_book.py && python3 render.py $PWD/book.html $PWD/../MW_Rediscovering_General_Relativity.pdf"""
+Build (from this folder):  python3 make_figs.py && python3 build_book.py && python3 render.py $PWD/book.html $PWD/../Rediscovering_General_Relativity_MW_Book.pdf"""
 import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
-RUN = os.path.abspath(os.path.join(HERE, "..", ".."))
+RUN = os.path.abspath(os.path.join(HERE, ".."))
 R = json.load(open(f"{RUN}/results.json"))
 REPO = "github.com/RahulModak74/REDISCOVER_GR_REGIME2"
 TITLE = "Rediscovering General Relativity"

@@ -4,9 +4,9 @@
 
 > **\*MW = Modak–Walawalkar framework.** Every "MW\*" in this repo means the Modak–Walawalkar framework, by Rahul Modak and Dr Rahul Walawalkar.
 
-📘 **Read the book:** [*Rediscovering General Relativity*](MW_BOOK_REGIME2/MW_Rediscovering_General_Relativity.pdf) (17 pages, for everyone)
+📘 **Read the book:** [*Rediscovering General Relativity*](Rediscovering_General_Relativity_MW_Book.pdf) (17 pages, for everyone)
 
-![From a family of universes to one survivor](MW_BOOK_REGIME2/src/fig/family_to_one.png)
+![From a family of universes to one survivor](book_src/fig/family_to_one.png)
 
 ---
 
@@ -84,4 +84,4 @@ python3 run_regime2.py
 
 *An earlier attempt (MW_Geometric_Intelligence/REDISCOVER_GR) fitted synthetic orbits made from the 6π formula. This repo uses only the real 1895 numbers.*
 
-*Files: `solver.py`, `data_pre1915.py`, `run_regime2.py`, `make_figure.py`, `results.json`, `run_log.txt`, `samples_{0,1,2}.npy`. Book source: `MW_BOOK_REGIME2/src` (`python3 make_figs.py && python3 build_book.py && python3 render.py $PWD/book.html $PWD/../MW_Rediscovering_General_Relativity.pdf`; needs playwright and Chrome).*
+*Files: `solver.py`, `data_pre1915.py`, `run_regime2.py`, `make_figure.py`, `results.json`, `run_log.txt`, `samples_{0,1,2}.npy`. Book source: `book_src` (`python3 make_figs.py && python3 build_book.py && python3 render.py $PWD/book.html $PWD/../Rediscovering_General_Relativity_MW_Book.pdf`; needs playwright and Chrome).*
