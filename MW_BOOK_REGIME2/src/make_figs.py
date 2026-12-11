@@ -34,7 +34,7 @@ plt.savefig("fig/regimes.png", dpi=170, bbox_inches="tight"); plt.close()
 
 # 2 · family to one (three snapshots)
 fig, ax = plt.subplots(1, 3, figsize=(12, 4), sharey=True)
-titles = ["1915: Newcomb 1895 data only", "+ 1919 eclipse (held out)", "+ 2003 Cassini (held out)"]
+titles = ["1915: a whole family of universes", "1919: the eclipse strikes", "2003: Cassini. One survivor."]
 cols = [GRY, AMB, MAR]
 for k in range(3):
     a = ax[k]
@@ -42,9 +42,9 @@ for k in range(3):
     a.scatter(S[k][:, 0], S[k][:, 1], s=2, alpha=.35, c=cols[k])
     gg = np.linspace(-2, 3, 5); a.plot(gg, 2 * gg - 1, ls="--", c=INK, lw=.7)
     a.plot(1, 1, "*", c="k", ms=13); a.plot(-1, .5, "x", c="k", ms=9, mew=2)
-    a.text(1.12, .72, "Einstein 1915", fontsize=8); a.text(-0.92, .25, "Nordström 1913", fontsize=8)
-    a.set_xlim(-2, 3); a.set_ylim(-3, 4); a.set_title(titles[k], fontsize=10.5, color=cols[k] if k else INK); a.set_xlabel("γ  (space curvature per unit mass)")
-ax[0].set_ylabel("β  (non-linearity of time curvature)")
+    a.text(1.12, .72, "Einstein", fontsize=9, fontweight="bold"); a.text(-0.92, .25, "Nordström (ruled out)", fontsize=8)
+    a.set_xlim(-2, 3); a.set_ylim(-3, 4); a.set_title(titles[k], fontsize=10.5, color=cols[k] if k else INK); a.set_xlabel("dial γ: how much the Sun bends space")
+ax[0].set_ylabel("dial β: how much gravity feeds on itself")
 plt.tight_layout(); plt.savefig("fig/family_to_one.png", dpi=170); plt.close()
 
 # 3 · law read-out from the solver
@@ -58,29 +58,29 @@ z = np.array([solver.light_deflection(r0[i], g[i], b[i]) for i in range(n)]) * r
 fig, ax = plt.subplots(1, 2, figsize=(10, 4))
 ax[0].scatter(2 + 2 * g - b, y, s=10, c=MAR); ax[0].plot([-6, 11], [-6, 11], c=INK, lw=.7)
 ax[0].set_xlabel("2 + 2γ − β   (read-out law)"); ax[0].set_ylabel("perihelion shift from geodesics\n× a(1−e²) / 2π   (GM/c² = 1)")
-ax[0].set_title("Orbits: the law the solver data gives", fontsize=10.5)
+ax[0].set_title("Planets: the formula MW* pulled out", fontsize=10.5)
 ax[1].scatter(2 + 2 * g, z, s=10, c=AMB); ax[1].plot([-2, 8], [-2, 8], c=INK, lw=.7)
 ax[1].set_xlabel("2 + 2γ   (read-out law; β drops out)"); ax[1].set_ylabel("light deflection from null geodesics\n× r₀   (GM/c² = 1)")
-ax[1].set_title("Light: the law the solver data gives", fontsize=10.5)
+ax[1].set_title("Light: the formula MW* pulled out", fontsize=10.5)
 plt.tight_layout(); plt.savefig("fig/readout.png", dpi=170); plt.close()
 print("readout max err", np.abs(y - (2 + 2 * g - b)).max(), np.abs(z - (2 + 2 * g)).max())
 
 # 4 · field-equation family
 s = S[0]; rep = s[:, 0] < 1
 a02 = (1 - s[rep, 0]) / (1 + s[rep, 0]); b0 = 2 * (s[rep, 1] - 1) * (1 + a02) ** 2 / a02
-fig, ax = plt.subplots(figsize=(7, 4.3))
-ax.scatter(a02, b0, s=2, alpha=.3, c=GRY, label="pre-1915 posterior, mapped to field equations")
-xx = np.logspace(-3, 2, 200); ax.plot(xx, -8 * (1 + xx), c=MAR, lw=2, label="exact family  β₀ = −8(1 + α₀²)")
+fig, ax = plt.subplots(figsize=(8, 3.3))
+ax.scatter(a02, b0, s=2, alpha=.3, c=GRY, label="universes MW* found in the 1915 data")
+xx = np.logspace(-3, 2, 200); ax.plot(xx, -8 * (1 + xx), c=MAR, lw=2, label="the family: β₀ = −8(1 + α₀²)")
 ax.set_xscale("log"); ax.set_ylim(-150, 40); ax.set_xlim(1e-3, 60)
-ax.axvline(1e-3, c="k", lw=3); ax.text(1.15e-3, 25, "α₀ → 0:\nEinstein 1915", fontsize=8.5)
-ax.set_xlabel("α₀²  (strength of the scalar's coupling to matter)"); ax.set_ylabel("β₀  (curvature of the coupling)")
-ax.set_title("One family of field equations fits the 1915 sky", fontsize=10.5); ax.legend(fontsize=8, loc="lower left")
+ax.axvline(1e-3, c="k", lw=3); ax.text(1.15e-3, 25, "this end:\nEinstein", fontsize=9, fontweight="bold")
+ax.set_xlabel("α₀²: how strongly the extra field grips matter"); ax.set_ylabel("β₀: how that grip changes")
+ax.set_title("A family of Einstein-like equations, all fitting the 1915 sky", fontsize=10.5); ax.legend(fontsize=8, loc="lower left")
 plt.tight_layout(); plt.savefig("fig/field_family.png", dpi=170); plt.close()
 
 # 5 · deciding experiment
 fig, ax = plt.subplots(figsize=(8.5, 4.2))
-h1, _, _ = ax.hist(defl(S[1]), bins=50, density=True, color=AMB, alpha=.75, label="after 1919: 1.93″ [1.71, 2.15]")
-ax.hist(defl(S[0]), bins=50, density=True, color="#bbb", alpha=.8, label="MW prediction from 1915 data: 1.42″ [0.05, 2.93]")
+h1, _, _ = ax.hist(defl(S[1]), bins=50, density=True, color=AMB, alpha=.75, label="after the 1919 eclipse")
+ax.hist(defl(S[0]), bins=50, density=True, color="#bbb", alpha=.8, label="MW* in 1915: \"somewhere from 0 to 2.9 arcseconds\"")
 top = h1.max()
 for v, e_, lab, yy in [(1.98, .12, "Sobral 1919  1.98 ± 0.12″", 1.32), (1.61, .30, "Príncipe 1919  1.61 ± 0.30″", 1.18)]:
     ax.errorbar(v, yy * top, xerr=e_, fmt="o", c=MAR, capsize=4); ax.text(v + e_ + .04, yy * top - .03 * top, lab, fontsize=8, color=MAR)
@@ -96,6 +96,6 @@ fig, ax = plt.subplots(figsize=(6, 3.2))
 ax.bar(list(r), list(r.values()), color=[MAR if abs(v) > 1.5 else GRY for v in r.values()])
 ax.axhline(0, c="k", lw=.7); [ax.axhline(v, c="k", ls=":", lw=.7) for v in (-2, 2)]
 for i, v in enumerate(r.values()): ax.text(i, v + (.08 if v >= 0 else -.25), f"{v:+.2f}σ", ha="center", fontsize=9)
-ax.set_ylabel("(observed − best member) / σ"); ax.set_ylim(-1, 2.3)
+ax.set_ylabel("how far off (in error bars)"); ax.set_ylim(-1, 2.3)
 plt.tight_layout(); plt.savefig("fig/residuals.png", dpi=170); plt.close()
 print("figs done")
