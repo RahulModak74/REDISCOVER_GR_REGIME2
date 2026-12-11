@@ -1,0 +1,101 @@
+"""Figures for 'MW: From Data to Laws' (Regime 2). Reads the run in REDISCOVER_GR_REGIME2."""
+import sys, json, numpy as np, matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch
+import os
+RUN = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, RUN)
+import solver
+R = json.load(open(f"{RUN}/results.json"))
+S = [np.load(f"{RUN}/samples_{i}.npy") for i in range(3)]
+MAR, MARL, AMB, GRY, INK = "#8b1a2b", "#e8a5a5", "#e3a33f", "#9a9a9a", "#222"
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
+LIMB = 6.957e8 / 1476.625 ; AS = 206264.806
+def defl(s): return (1 + s[:, 0]) / 2 * 4 / LIMB * AS
+
+# 1 · two regimes
+fig, ax = plt.subplots(figsize=(11, 3.6)); ax.axis("off"); ax.set_xlim(0, 11.3); ax.set_ylim(0, 3.6)
+def row(y, title, boxes, col, light):
+    ax.text(0.05, y + 0.62, title, fontsize=11, fontweight="bold", color=col)
+    x = 0.05
+    for i, t in enumerate(boxes):
+        w = 2.05
+        ax.add_patch(FancyBboxPatch((x, y - 0.32), w, 0.72, boxstyle="round,pad=0.03", fc=light, ec=col, lw=1.2))
+        ax.text(x + w / 2, y + 0.04, t, ha="center", va="center", fontsize=8.6)
+        if i < len(boxes) - 1: ax.annotate("", (x + w + 0.17, y + 0.04), (x + w + 0.02, y + 0.04), arrowprops=dict(arrowstyle="->", color=col, lw=1.4))
+        x += w + 0.2
+row(2.55, "Regime 1 · the law is known (Edition 3: the solver)",
+    ["Known PDE\n(DFN, Maxwell, ...)", "Laws as priors", "Manifold learned once\nfrom solver data", "Answers on a CPU\nwith a range", "Production"], MAR, "#f8e3e3")
+row(0.85, "Regime 2 · the law is NOT known (this book: the experiment validator)",
+    ["Data + laws known\nnext door, as priors", "Open coefficients\n= a space of theories", "Posterior =\na FAMILY of laws", "Residuals + the\nexperiment that decides", "New data:\nfamily -> ONE"], AMB, "#fdf1dc")
+plt.savefig("fig/regimes.png", dpi=170, bbox_inches="tight"); plt.close()
+
+# 2 · family to one (three snapshots)
+fig, ax = plt.subplots(1, 3, figsize=(12, 4), sharey=True)
+titles = ["1915: Newcomb 1895 data only", "+ 1919 eclipse (held out)", "+ 2003 Cassini (held out)"]
+cols = [GRY, AMB, MAR]
+for k in range(3):
+    a = ax[k]
+    for j in range(k): a.scatter(S[j][::3, 0], S[j][::3, 1], s=1.5, c="#ddd")
+    a.scatter(S[k][:, 0], S[k][:, 1], s=2, alpha=.35, c=cols[k])
+    gg = np.linspace(-2, 3, 5); a.plot(gg, 2 * gg - 1, ls="--", c=INK, lw=.7)
+    a.plot(1, 1, "*", c="k", ms=13); a.plot(-1, .5, "x", c="k", ms=9, mew=2)
+    a.text(1.12, .72, "Einstein 1915", fontsize=8); a.text(-0.92, .25, "Nordström 1913", fontsize=8)
+    a.set_xlim(-2, 3); a.set_ylim(-3, 4); a.set_title(titles[k], fontsize=10.5, color=cols[k] if k else INK); a.set_xlabel("γ  (space curvature per unit mass)")
+ax[0].set_ylabel("β  (non-linearity of time curvature)")
+plt.tight_layout(); plt.savefig("fig/family_to_one.png", dpi=170); plt.close()
+
+# 3 · law read-out from the solver
+rng = np.random.default_rng(3)
+n = 150
+g, b = rng.uniform(-2, 3, n), rng.uniform(-3, 4, n)
+a_, e_ = 10 ** rng.uniform(6.5, 9, n), rng.uniform(0, .3, n)
+y = np.array([solver.perihelion_shift(a_[i], e_[i], g[i], b[i]) for i in range(n)]) * a_ * (1 - e_**2) / (2 * np.pi)
+r0 = 10 ** rng.uniform(5, 7, n)
+z = np.array([solver.light_deflection(r0[i], g[i], b[i]) for i in range(n)]) * r0
+fig, ax = plt.subplots(1, 2, figsize=(10, 4))
+ax[0].scatter(2 + 2 * g - b, y, s=10, c=MAR); ax[0].plot([-6, 11], [-6, 11], c=INK, lw=.7)
+ax[0].set_xlabel("2 + 2γ − β   (read-out law)"); ax[0].set_ylabel("perihelion shift from geodesics\n× a(1−e²) / 2π   (GM/c² = 1)")
+ax[0].set_title("Orbits: the law the solver data gives", fontsize=10.5)
+ax[1].scatter(2 + 2 * g, z, s=10, c=AMB); ax[1].plot([-2, 8], [-2, 8], c=INK, lw=.7)
+ax[1].set_xlabel("2 + 2γ   (read-out law; β drops out)"); ax[1].set_ylabel("light deflection from null geodesics\n× r₀   (GM/c² = 1)")
+ax[1].set_title("Light: the law the solver data gives", fontsize=10.5)
+plt.tight_layout(); plt.savefig("fig/readout.png", dpi=170); plt.close()
+print("readout max err", np.abs(y - (2 + 2 * g - b)).max(), np.abs(z - (2 + 2 * g)).max())
+
+# 4 · field-equation family
+s = S[0]; rep = s[:, 0] < 1
+a02 = (1 - s[rep, 0]) / (1 + s[rep, 0]); b0 = 2 * (s[rep, 1] - 1) * (1 + a02) ** 2 / a02
+fig, ax = plt.subplots(figsize=(7, 4.3))
+ax.scatter(a02, b0, s=2, alpha=.3, c=GRY, label="pre-1915 posterior, mapped to field equations")
+xx = np.logspace(-3, 2, 200); ax.plot(xx, -8 * (1 + xx), c=MAR, lw=2, label="exact family  β₀ = −8(1 + α₀²)")
+ax.set_xscale("log"); ax.set_ylim(-150, 40); ax.set_xlim(1e-3, 60)
+ax.axvline(1e-3, c="k", lw=3); ax.text(1.15e-3, 25, "α₀ → 0:\nEinstein 1915", fontsize=8.5)
+ax.set_xlabel("α₀²  (strength of the scalar's coupling to matter)"); ax.set_ylabel("β₀  (curvature of the coupling)")
+ax.set_title("One family of field equations fits the 1915 sky", fontsize=10.5); ax.legend(fontsize=8, loc="lower left")
+plt.tight_layout(); plt.savefig("fig/field_family.png", dpi=170); plt.close()
+
+# 5 · deciding experiment
+fig, ax = plt.subplots(figsize=(8.5, 4.2))
+h1, _, _ = ax.hist(defl(S[1]), bins=50, density=True, color=AMB, alpha=.75, label="after 1919: 1.93″ [1.71, 2.15]")
+ax.hist(defl(S[0]), bins=50, density=True, color="#bbb", alpha=.8, label="MW prediction from 1915 data: 1.42″ [0.05, 2.93]")
+top = h1.max()
+for v, e_, lab, yy in [(1.98, .12, "Sobral 1919  1.98 ± 0.12″", 1.32), (1.61, .30, "Príncipe 1919  1.61 ± 0.30″", 1.18)]:
+    ax.errorbar(v, yy * top, xerr=e_, fmt="o", c=MAR, capsize=4); ax.text(v + e_ + .04, yy * top - .03 * top, lab, fontsize=8, color=MAR)
+for x, ls, lab in [(1.751, "-", "GR 1.75″"), (.875, ":", "Einstein 1911 / Newton 0.87″"), (0, "--", "Nordström 0″")]:
+    ax.axvline(x, c="k", ls=ls, lw=1); ax.text(x + .02, 1.47 * top, lab, fontsize=8)
+ax.set_ylim(0, 1.55 * top); ax.set_yticks([]); ax.set_xlabel("light deflection at the Sun's edge (arcseconds)")
+ax.legend(fontsize=8, loc="upper left", bbox_to_anchor=(0.1, .88), frameon=False); ax.spines["left"].set_visible(False)
+plt.tight_layout(); plt.savefig("fig/deciding.png", dpi=170); plt.close()
+
+# 6 · residuals
+r = R["residuals_sigma"]
+fig, ax = plt.subplots(figsize=(6, 3.2))
+ax.bar(list(r), list(r.values()), color=[MAR if abs(v) > 1.5 else GRY for v in r.values()])
+ax.axhline(0, c="k", lw=.7); [ax.axhline(v, c="k", ls=":", lw=.7) for v in (-2, 2)]
+for i, v in enumerate(r.values()): ax.text(i, v + (.08 if v >= 0 else -.25), f"{v:+.2f}σ", ha="center", fontsize=9)
+ax.set_ylabel("(observed − best member) / σ"); ax.set_ylim(-1, 2.3)
+plt.tight_layout(); plt.savefig("fig/residuals.png", dpi=170); plt.close()
+print("figs done")

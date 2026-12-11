@@ -1,0 +1,14 @@
+[A] 600 orbits + 600 light rays integrated, 27s
+[A] perihelion law  dphi*a(1-e^2)/2pi = {'1': 2.0, 'gamma': 2.0, 'beta': -1.0, 'gamma^2': 0.0, 'beta^2': -0.0, 'gamma*beta': -0.0, 'e^2': 0.0, '1/a': 12.3068}
+[A] deflection law  delta*r0/(GM/c^2) = {'1': 2.0, 'gamma': 2.0, 'beta': -0.0, 'gamma^2': -0.0, 'beta^2': -0.0, 'gamma*beta': -0.0, 'e^2': -0.0, '1/a': -2.6832}
+[B] surrogate held-out max|err| 0.0131 rms 0.0036 gate PASS
+[C] GR (1,1): 2g-b 95% [0.699,1.275] truth 1 PASS; GR inside: True
+[C] Nordstrom (-1,0.5): 2g-b 95% [-2.775,-2.215] truth -2.5 PASS; GR inside: False
+[C] ridge (0.4,-0.2): 2g-b 95% [0.724,1.275] truth 1.0 PASS; GR inside: True
+[D] pre-1915 posterior: {'gamma': [-0.9471, 0.6186, 2.3423], 'beta': [-2.7876, 0.3667, 3.792], 'two_gamma_minus_beta': [0.6058, 0.8861, 1.1712], 'corr_gamma_beta': 0.997, 'perihelion_factor': [0.8686, 0.962, 1.0571], 'Nordstrom_factor': -0.1667, 'GR_on_ridge': True}
+[E] residuals (obs - fit)/sigma: {'Mercury': 0.06, 'Venus': -0.42, 'Earth': 0.3, 'Mars': 1.8}
+[F] scalar-tensor family: {'fraction_representable': 0.607, 'alpha0_sq': [0.008, 1.0008, 35.0428], 'beta0': [-279.3546, -15.2552, 33.2931], 'ridge_relation': 'beta0 = -8(1+alpha0^2) on the exact ridge 2gamma-beta=1', 'beta0_over_ridge': [-0.1125, 0.9439, 1.1582]}
+[G] predicted 1919 deflection (pre-1915 posterior), arcsec: [0.0464, 1.4172, 2.9265]
+[G] after ['1919 Sobral (4-inch)', '1919 Principe']: gamma [0.9573, 1.2053, 1.454] beta [0.9494, 1.5328, 2.0883]
+[G] after ['1919 Sobral (4-inch)', '1919 Principe', '2003 Cassini']: gamma [1.0, 1.0, 1.0001] beta [0.8373, 1.1112, 1.4236]
+done 2421.2s

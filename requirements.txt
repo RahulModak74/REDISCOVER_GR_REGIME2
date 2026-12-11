@@ -1,0 +1,7 @@
+torch
+pyro-ppl
+mpmath
+scipy
+numpy
+matplotlib
+playwright  # book PDF only
