@@ -5,6 +5,7 @@
 > **\*MW = Modak–Walawalkar framework.** Every "MW\*" in this repo means the Modak–Walawalkar framework, by Rahul Modak and Dr Rahul Walawalkar.
 
 📘 **Read the book:** [*Rediscovering General Relativity*](Rediscovering_General_Relativity_MW_Book.pdf) (17 pages, for everyone)
+📗 **And its companion:** [*MW\*: A New Mathematical Solver*](MW_Solver_Edition3.pdf), MW\* when the law is already known: batteries, radio, quantum, on ordinary CPUs
 
 ![From a family of universes to one survivor](book_src/fig/family_to_one.png)
 

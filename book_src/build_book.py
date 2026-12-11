@@ -40,6 +40,7 @@ B.append(f'''<section class="cover"><div class="logo"><img src="logo.png"></div>
 <div class="auth">Rahul Modak<br>Dr Rahul Walawalkar<span>Co-developers of the Modak–Walawalkar (MW) framework · Bayesian Cybersecurity</span></div>
 <div class="repos"><div class="rt">RUN IT YOURSELF · open code, a laptop, 40 minutes</div><table>
 <tr><td class="lk">This book and its code</td><td><a href="https://{REPO}">{REPO}</a></td></tr>
+<tr><td class="lk">Companion book</td><td><a href="https://{REPO}/blob/master/MW_Solver_Edition3.pdf">MW: A New Mathematical Solver (MW_Solver_Edition3.pdf)</a></td></tr>
 <tr><td class="lk">The MW framework</td><td><a href="https://github.com/RahulModak74/MW_Geometric_Intelligence">github.com/RahulModak74/MW_Geometric_Intelligence</a></td></tr>
 <tr><td class="lk">Quantum gravity with MW</td><td><a href="https://github.com/RahulModak74/QUANTUM_GRAVITY_WITH_MW">github.com/RahulModak74/QUANTUM_GRAVITY_WITH_MW</a></td></tr></table></div>
 <div class="foot">Bayesian Cybersecurity Pvt Ltd, Thane · December 2026</div><div class="circle"></div></section>''')
@@ -55,6 +56,7 @@ B.append(f'''<section class="story"><h1 style="font-size:24pt;color:var(--blue)"
 <p><b>3 · MW knew which experiment would decide.</b> Measuring more planets would never pick a winner. Bending of starlight by the Sun would. That is exactly what Eddington measured in 1919.</p>
 <p><b>4 · Family → one.</b> Feed in the 1919 eclipse and the 2003 Cassini space probe, and the family collapses. One universe survives. It is Einstein's.</p>
 {quote("Mercury alone could never have picked Einstein. It picked a family with Einstein inside it, and pointed at the eclipse that would leave only him.")}
+<p><b>Two books, one framework.</b> Our book <i>MW: A New Mathematical Solver</i> shows MW when the law is already known: batteries, radio, quantum systems, solved on ordinary CPUs. This book shows MW when the law is not known yet, and has to be found. Both are in this repository.</p>
 </section>''')
 
 # ---------------------------------------------------------------- chapters
@@ -75,7 +77,7 @@ B.append(ban("CHAPTER 2", "What if Einstein had never been born?", "The challeng
 <ul><li>the four numbers Newcomb measured,</li><li>the rules of physics everyone already knew,</li><li>and no General Relativity at all.</li></ul>
 <p>Then ask: <b>which laws of gravity does the sky allow?</b></p>
 {quote("Not 'fit Einstein's formula to the data.' Rather: start from nothing Einstein-shaped, and see what the sky says.")}
-<p>The computer is MW, the Modak–Walawalkar framework. MW does physics differently. Instead of starting from equations, it starts from the rules you trust, written as Bayesian beliefs, and learns the shape of everything those rules allow. Then it lets the data speak.</p>
+<p>The computer is MW, the Modak–Walawalkar framework. MW does physics differently. Instead of starting from equations, it starts from the rules you trust, written as Bayesian beliefs, and learns the shape of everything those rules allow. Then it lets the data speak. (How MW does this for laws we already know, from batteries to radio, is the subject of our companion book, <i>MW: A New Mathematical Solver</i>.)</p>
 </div></section>''')
 
 B.append(part("PART 2", "The rediscovery", "Two dials, thousands of universes, and one formula that falls out."))
@@ -165,6 +167,8 @@ B.append(ban("CHAPTER 11", "Try it yourself", "Open code, a laptop, 40 minutes."
 {dev("Clone, install, run. Every number in this book is printed by the run, and saved in results.json.", CODE)}
 <p>You will watch MW fly the planets, pull out Einstein's formula, find the family, and collapse it to one survivor, with every number printed as it goes.</p>
 {dev("Where the numbers come from: Newcomb's 1895 values as printed in A. Einstein, <i>Erklärung der Perihelbewegung des Merkur</i>, Prussian Academy, 18 November 1915 · The 1919 eclipse: Dyson, Eddington &amp; Davidson, Phil. Trans. R. Soc. A 220 (1920) · Cassini: Bertotti, Iess &amp; Tortora, Nature 425 (2003) · The family of field equations: Damour &amp; Esposito-Farèse (1992) · Lovelock's theorem: J. Math. Phys. 12 (1971) · The MW framework: Modak &amp; Walawalkar, Zenodo DOI 10.5281/zenodo.19304813.")}
+<h2>Read next</h2>
+<p><b><i>MW: A New Mathematical Solver</i></b> (MW_Solver_Edition3.pdf, in this repository). The other half of the story: when the law is known, MW learns the shape of every valid state once and answers in a blink on an ordinary CPU, from battery health in production to radio signals, quantum circuits and quantum gravity.</p>
 {good("THE WHOLE BOOK IN ONE LINE", "Four numbers from 1895 gave MW a family of Einstein-like universes; MW pointed at the eclipse; the eclipse and Cassini left one survivor: Einstein.")}
 </div></section>''')
 
