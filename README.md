@@ -39,7 +39,7 @@ Then we asked: *which laws of gravity does the sky allow?*
 
 > **Mercury alone could never have picked Einstein. It picked a family with Einstein inside it, and pointed at the eclipse that would leave only him.**
 
-*We did not discover this family: physicists found it decades after 1915. What MW\* did is rediscover how it would have been discovered from the data available in 1915, and we open-sourced the entire path so anyone can repeat it.*
+*We did not discover this family: physicists found it decades after 1915. What MW\* shows is that the data available in 1915 already pointed to it, and we open-sourced every step so anyone can repeat it.*
 
 ## Why the family is the real discovery
 
