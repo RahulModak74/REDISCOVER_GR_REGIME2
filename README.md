@@ -4,7 +4,7 @@
 
 > **\*MW = Modak–Walawalkar framework.** Every "MW\*" in this repo means the Modak–Walawalkar framework, by Rahul Modak and Dr Rahul Walawalkar.
 
-📘 **Read the book:** [*Rediscovering General Relativity*](Rediscovering_General_Relativity_MW_Book.pdf) (17 pages, for everyone)
+📘 **Read the book:** [*Rediscovering General Relativity*](Rediscovering_General_Relativity_MW_Book.pdf) (23 pages, for everyone)
 📗 **And its companion:** [*MW\*: A New Mathematical Solver*](MW_Solver_Edition3.pdf), MW\* when the law is already known: batteries, radio, quantum, on ordinary CPUs
 📙 **And for robots:** [*MW\* Robotics: Distilled Student Policy and Porting to New Robots*](MW_Robotics.pdf), a 4.7 MB student policy on a CPU, moved onto new humanoids by calculation
 
@@ -40,6 +40,22 @@ Then we asked: *which laws of gravity does the sky allow?*
 > **Mercury alone could never have picked Einstein. It picked a family with Einstein inside it, and pointed at the eclipse that would leave only him.**
 
 *We did not discover this family: physicists found it decades after 1915. What MW\* shows is that the data available in 1915 already pointed to it, and we open-sourced every step so anyone can repeat it.*
+
+## Then we did it blind, on a battery 🔋
+
+Einstein's answer was known in advance. So we ran the same trick **blind**, on a battery, where the answer was sealed in an envelope.
+
+**The question every battery buyer asks:** a new cell lost 3.5% in its first 50 cycles. Is it normal ageing, or **lithium plating** (fast-charge damage, a safety risk)? The first weeks of data can't tell.
+
+| | |
+|---|---|
+| **Sealed** | A computer drew a hidden ageing mix and published only its fingerprint (SHA-256 `33d2feec…41b7`) |
+| **The family** | From the first weeks, MW\* found a family of mixes: plating anywhere from **49% to 85%** of the damage |
+| **The deciding test** | MW\* picked a **cold test** (5 °C). Waiting 100 more cycles would take 3× longer and decide less. Pushed to GitHub *before* the test ran |
+| **The call** | After the cold test: **48–59% plating** |
+| **The envelope** | Fingerprint matches. Sealed answer: **56% plating**. Inside MW\*'s call ✅ |
+
+The hidden cell is simulated in PyBaMM, the open-source battery simulator, so MW\* is judged by an independent physics engine. Everything is in [`BLIND_BATTERY/`](BLIND_BATTERY).
 
 ## Why the family is the real discovery
 
@@ -87,5 +103,7 @@ python3 run_regime2.py
 *Key numbers (all in `results.json` and `run_log.txt`): ridge 2γ − β = 0.89 [0.61, 1.17], corr(γ, β) = 0.997; Nordström (perihelion −1/6 of GR) excluded; the family of field equations is scalar–tensor gravity with β₀ = −8(1 + α₀²), with GR at α₀ = 0 (Lovelock: metric-only second-order theories in 4D are GR + Λ); Mars residual +1.8σ; predicted light bending 1.42″ [0.05, 2.93]; after 1919 γ = 1.21 [0.96, 1.45]; after Cassini γ = 1.0000, β = 1.11 [0.84, 1.42].*
 
 *An earlier attempt (MW_Geometric_Intelligence/REDISCOVER_GR) fitted synthetic orbits made from the 6π formula. This repo uses only the real 1895 numbers.*
+
+*Blind battery: PyBaMM OKane2022 (LG M50-type, 5 Ah), SPMe with SEI growth (solvent-diffusion limited) and irreversible plating; dials log10 SEI solvent diffusivity in [−20.6, −18.6], log10 plating rate in [−12, −10]; 1,212 PyBaMM runs; one surrogate per test condition (held-out RMS 0.03% fade vs 0.15% noise); 3/3 known-truth gates; exact grid posterior. Protocol commits: 61fe001 (pre-registration), 6b74e49 (after test), then reveal. Run: `cd BLIND_BATTERY && python3 make_solver_data.py 300 && python3 mw_family.py family && python3 hidden_test.py cold && python3 mw_family.py update cold && python3 reveal.py`.*
 
 *Files: `solver.py`, `data_pre1915.py`, `run_regime2.py`, `make_figure.py`, `results.json`, `run_log.txt`, `samples_{0,1,2}.npy`. Book source: `book_src` (`python3 make_figs.py && python3 build_book.py && python3 render.py $PWD/book.html $PWD/../Rediscovering_General_Relativity_MW_Book.pdf`; needs playwright and Chrome).*

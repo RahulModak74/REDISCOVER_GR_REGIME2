@@ -208,5 +208,22 @@
    7.542,
    7.741
   ]
+ },
+ "reveal": {
+  "fingerprint_matches": true,
+  "truth": {
+   "sei": -19.7654,
+   "pl": -10.867,
+   "plating_share_pct": 56.2
+  },
+  "family_contained_truth": {
+   "sei": true,
+   "pl": true
+  },
+  "after_test_contains_truth": {
+   "sei": true,
+   "pl": true,
+   "plating_share": true
+  }
  }
 }

@@ -99,3 +99,45 @@ for i, v in enumerate(r.values()): ax.text(i, v + (.08 if v >= 0 else -.25), f"{
 ax.set_ylabel("how far off (in error bars)"); ax.set_ylim(-1, 2.3)
 plt.tight_layout(); plt.savefig("fig/residuals.png", dpi=170); plt.close()
 print("figs done")
+
+# ---------------- blind battery ----------------
+BB = os.path.join(RUN, "BLIND_BATTERY")
+BR = json.load(open(os.path.join(BB, "results.json")))
+from importlib import util as _u
+_sp = _u.spec_from_file_location("bs", os.path.join(BB, "battery_solver.py")); 
+BOXB = {"sei": (-20.6, -18.6), "pl": (-12.0, -10.0)}
+w0 = np.load(os.path.join(BB, "data/post_family.npy")); w1 = np.load(os.path.join(BB, "data/post_after.npy"))
+Gb = w0.shape[0]; xs = np.linspace(*BOXB["sei"], Gb); ys = np.linspace(*BOXB["pl"], Gb)
+tr = BR["reveal"]["truth"]
+def hdr_level(w, m=0.95):
+    v = np.sort(w.ravel())[::-1]; return v[np.searchsorted(np.cumsum(v), m)]
+fig, ax = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)
+for a, w, t, c in [(ax[0], w0, "First weeks of data: a family of ageing mixes", GRY), (ax[1], w1, "After one cold test: the family collapses", MAR)]:
+    a.contourf(xs, ys, w.T, levels=[hdr_level(w), w.max() * 1.01], colors=[c], alpha=.55)
+    a.contour(xs, ys, w.T, levels=[hdr_level(w)], colors=[c], linewidths=1.2)
+    a.plot(tr["sei"], tr["pl"], "*", c="k", ms=15); a.text(tr["sei"] + .06, tr["pl"] + .05, "the sealed answer\n(revealed at the end)", fontsize=8)
+    a.set_xlim(*BOXB["sei"]); a.set_ylim(*BOXB["pl"]); a.set_title(t, fontsize=10.5, color=c if c == MAR else INK)
+    a.set_xlabel("dial 1: normal ageing (SEI growth), weak → strong")
+    a.text(-18.75, -11.9, "mostly\nnormal ageing", ha="right", fontsize=8, color="#555"); a.text(-20.5, -10.15, "mostly plating", fontsize=8, color="#555")
+ax[0].set_ylabel("dial 2: lithium plating, weak → strong")
+for a in ax: a.set_xticks([]); a.set_yticks([])
+plt.tight_layout(); plt.savefig("fig/battery_family.png", dpi=170); plt.close()
+
+ct = BR["candidate_tests"]
+names = {"cold": "Cold test\n5 °C, 1C, 50 cycles", "longer": "Wait and see\n100 more cycles", "hot": "Hot test\n45 °C, C/2, 50 cycles"}
+order = sorted(ct, key=lambda c: -ct[c]["spread_over_noise"])
+fig, ax = plt.subplots(figsize=(7.5, 3.1))
+vals = [ct[c]["spread_over_noise"] for c in order]
+ax.barh([names[c] for c in order][::-1], vals[::-1], color=[MAR if c == BR["chosen_test"] else GRY for c in order][::-1])
+for i, v in enumerate(vals[::-1]): ax.text(v + .2, i, f"{v:.1f}×", va="center", fontsize=10, fontweight="bold")
+ax.set_xlabel("how strongly the test splits the family (× measurement noise)"); ax.set_xlim(0, max(vals) * 1.2)
+plt.tight_layout(); plt.savefig("fig/battery_tests.png", dpi=170); plt.close()
+
+fig, ax = plt.subplots(figsize=(7.5, 2.4))
+f, a_ = BR["family"]["plating_share_pct"], BR["after_test"]["plating_share_pct"]
+for y, q, c, lab in [(1, f, GRY, "first weeks"), (0, a_, MAR, "after the cold test")]:
+    ax.plot([q[0], q[2]], [y, y], lw=10, c=c, solid_capstyle="round"); ax.text(q[2] + 1.5, y, f"{lab}: {q[0]:.0f}–{q[2]:.0f}%", va="center", fontsize=9)
+ax.axvline(tr["plating_share_pct"], c="k", lw=1.5); ax.text(tr["plating_share_pct"], 1.62, f"sealed answer: {tr['plating_share_pct']:.0f}%", ha="center", fontsize=9, fontweight="bold", bbox=dict(fc="white", ec="none", pad=1))
+ax.set_xlim(0, 110); ax.set_ylim(-.6, 1.9); ax.set_yticks([]); ax.set_xlabel("share of lost lithium that went to plating (%)"); ax.spines["left"].set_visible(False)
+plt.tight_layout(); plt.savefig("fig/battery_share.png", dpi=170); plt.close()
+print("battery figs done")

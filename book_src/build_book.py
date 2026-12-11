@@ -5,6 +5,7 @@ import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 RUN = os.path.abspath(os.path.join(HERE, ".."))
 R = json.load(open(f"{RUN}/results.json"))
+BR = json.load(open(f"{RUN}/BLIND_BATTERY/results.json"))
 REPO = "github.com/RahulModak74/REDISCOVER_GR_REGIME2"
 TITLE = "Rediscovering General Relativity"
 FOOT = "Rediscovering General Relativity   ·   *MW = Modak–Walawalkar framework"
@@ -29,14 +30,21 @@ CODE = '''git clone https://{REPO}
 cd REDISCOVER_GR_REGIME2
 pip install -r requirements.txt
 python3 run_regime2.py      # about 40 minutes on a laptop CPU
-python3 make_figure.py'''
+python3 make_figure.py
+# the blind battery (about 1 hour on 11 CPU cores)
+cd BLIND_BATTERY
+python3 make_solver_data.py 300
+python3 mw_family.py family
+python3 hidden_test.py cold
+python3 mw_family.py update cold
+python3 reveal.py'''
 
 # ---------------------------------------------------------------- cover
 B.append(f'''<section class="cover"><div class="logo"><img src="logo.png"></div>
 <div class="eyebrow">THE MODAK–WALAWALKAR (MW*) FRAMEWORK · *MW = MODAK–WALAWALKAR</div>
 <h1>Rediscovering<br>General Relativity</h1>
-<div class="sub">We gave a computer only what the world knew before Einstein. It found his gravity, and something bigger: a whole family of Einstein-like universes, and the one experiment that leaves just one.</div>
-<div class="chip">MERCURY · A FAMILY OF UNIVERSES · THE 1919 ECLIPSE · ONE SURVIVOR</div>
+<div class="sub">We gave a computer only what the world knew before Einstein. It found his gravity, and something bigger: a whole family of Einstein-like universes, and the one experiment that leaves just one. Then we ran the same trick blind, on a battery.</div>
+<div class="chip">MERCURY · A FAMILY OF UNIVERSES · THE 1919 ECLIPSE · A BLIND BATTERY TEST</div>
 <div class="auth">Rahul Modak<br>Dr Rahul Walawalkar<span>Co-developers of the Modak–Walawalkar (MW) framework · Bayesian Cybersecurity</span></div>
 <div class="repos"><div class="rt">RUN IT YOURSELF · open code, a laptop, 40 minutes</div><table>
 <tr><td class="lk">This book and its code</td><td><a href="https://{REPO}">{REPO}</a></td></tr>
@@ -55,6 +63,7 @@ B.append(f'''<section class="story"><h1 style="font-size:24pt;color:var(--blue)"
 <p><b>2 · Then the surprise.</b> MW did not find one theory. It found a whole <b>family</b> of them, a line of universes that all explain Mercury perfectly. Einstein's is one of them.</p>
 <p><b>3 · MW knew which experiment would decide.</b> Measuring more planets would never pick a winner. Bending of starlight by the Sun would. That is exactly what Eddington measured in 1919.</p>
 <p><b>4 · Family → one.</b> Feed in the 1919 eclipse and the 2003 Cassini space probe, and the family collapses. One universe survives. It is Einstein's.</p>
+<p><b>5 · Then we did it blind, on a battery.</b> A computer sealed away a hidden ageing mix in a battery cell. From the first weeks of data, MW found the family, named the one cold test that splits it, and called the answer before the envelope was opened: <b>{BR["after_test"]["plating_share_pct"][0]:.0f}–{BR["after_test"]["plating_share_pct"][2]:.0f}% of the damage is lithium plating</b>. The sealed answer: <b>{BR["reveal"]["truth"]["plating_share_pct"]:.0f}%</b>.</p>
 {quote("Mercury alone could never have picked Einstein. It picked a family with Einstein inside it, and pointed at the eclipse that would leave only him.")}
 {quote("We did not discover this family: physicists found it decades after 1915. What MW shows is that the data available in 1915 already pointed to it, and we open-sourced every step so anyone can repeat it.")}
 <p><b>Two books, one framework.</b> Our book <i>MW: A New Mathematical Solver</i> shows MW when the law is already known: batteries, radio, quantum systems, solved on ordinary CPUs. This book shows MW when the law is not known yet, and has to be found. Both are in this repository.</p>
@@ -150,28 +159,69 @@ B.append(ban("CHAPTER 9", "One survivor", "1919, then Cassini: the family collap
 <p>This is the full rediscovery, end to end: <b>a mystery, a family of answers, the experiment that decides, and one survivor.</b> It is how real science moves, and MW did it from four numbers and three rules, on a laptop, in 40 minutes.</p>
 </div></section>''')
 
-B.append(part("PART 4", "Why it matters", "Most of science and engineering is a family problem."))
+fs, at, tr, ct = BR["family"], BR["after_test"], BR["reveal"]["truth"], BR["candidate_tests"]
+B.append(part("PART 4", "A blind test on a battery", "Same trick, real money: is a new cell ageing normally, or plating lithium? The answer sealed in an envelope until the end."))
 
-B.append(ban("CHAPTER 10", "Why the family is the real discovery", "A single answer can fool you. A family can't.") + f'''<div class="story">
+B.append(ban("CHAPTER 10", "The question every battery buyer asks", "Two culprits, one fade curve.") + f'''<div class="story">
+<p>A new battery cell goes on test. After 50 charge-and-discharge cycles it has lost about <b>3.5%</b> of its capacity. Is that a problem?</p>
+<p>It depends on <i>why</i> it faded, and there are two very different culprits:</p>
+{tiles(("Normal ageing", "A thin film (SEI) slowly grows inside the cell and locks away lithium. It slows down over time. Predictable, and priced into every warranty."), ("Lithium plating", "Metallic lithium coats the electrode, especially under fast charging or in the cold. It can speed up, and in the worst case it is a safety risk."))}
+<p>In the first weeks, both culprits draw almost the same fade curve. But they lead to completely different decisions: how fast the cell may be charged, how long the warranty can be, whether the design needs to change. <b>Is it plating?</b> is the question every battery buyer, maker and fleet owner wants answered, as early as possible.</p>
+{quote("The first weeks of data cannot tell the two culprits apart. That is exactly the 1915 situation: a family that fits, and one question the data can't yet answer.")}
+</div></section>''')
+
+B.append(ban("CHAPTER 11", "A sealed envelope", "How we made sure MW could not cheat.") + f'''<div class="story">
+<p>Einstein's answer was known in advance. A battery test should not be. So we set it up like a sealed bid.</p>
+{tiles(("1 · Seal", "A computer drew a random hidden ageing mix for a battery cell and locked it away. Its digital fingerprint was published first."), ("2 · First weeks", "Only the cell's first 50 cycles of fade data were released to MW."), ("3 · Call it", "MW's family and its chosen test were pushed to GitHub, time-stamped, before any further test."), ("4 · Open", "Only then did we run the test, record MW's answer, and open the envelope."))}
+<p>The hidden cell is simulated with PyBaMM, the open-source battery simulator used across industry and academia. The truth comes from PyBaMM, not from MW, so MW is judged by an independent physics engine. Anyone can check the fingerprint against the published answer.</p>
+{dev("Cell: PyBaMM OKane2022 parameter set (LG M50-type NMC811 / graphite-SiOx, 5 Ah), SPMe model with SEI growth (solvent-diffusion limited) and irreversible lithium plating. Hidden dials: log10 SEI solvent diffusivity in [−20.6, −18.6] and log10 plating rate constant in [−12, −10], drawn with the OS random source. First-weeks test: 25 °C, 1C charge, C/2 discharge, 50 cycles, capacity read every 5 cycles with 0.15% noise. Seal SHA-256: 33d2feec6a4d017190626f6209d05514a21c71da2553a6879d10563c542841b7. Pre-registration commit 61fe001 (family + chosen test), after-test commit 6b74e49, then the reveal. Scripts: BLIND_BATTERY/seal_hidden_cell.py, hidden_test.py, mw_family.py, reveal.py.")}
+</div></section>''')
+
+B.append(ban("CHAPTER 12", "The family, again", "The first weeks allow a whole family of ageing mixes. MW picks the test that splits it.") + f'''<div class="story">
+<p>MW learned, from 1,212 PyBaMM runs, how every possible mix of the two culprits ages under every test we could run. Then it looked at the hidden cell's first weeks.</p>
+<p>Just like Mercury, the answer is a <b>family</b>: a curved band of mixes that all explain the fade equally well. More normal ageing with less plating, or less normal ageing with more plating. The first weeks can't choose.</p>
+{tiles((f"{fs['plating_share_pct'][0]:.0f}–{fs['plating_share_pct'][2]:.0f}%", "of the damage could be plating, according to the first weeks"), (f"{fs['fade_at_150_cycles_pct'][0]:.1f}–{fs['fade_at_150_cycles_pct'][2]:.1f}%", "fade at 150 cycles: the warranty question, still open"), ("1", "test needed to decide"))}
+<h2>Which test decides?</h2>
+<p>MW asked every member of the family what it predicts for each test on the table, and ranked the tests by how much the family disagrees:</p>
+{fig("fig/battery_tests.png", "How strongly each test splits the family. The cold test wins. Simply waiting 100 more cycles takes three times as long and still splits it less. The hot test barely helps.", 85)}
+<p>The cold test wins because plating loves the cold and normal ageing slows down in it, so the two culprits pull apart. It takes 50 cycles. Waiting and watching would take 100 more cycles and decide less. MW's pick was locked in on GitHub before the test was run.</p>
+{dev(f"Manifold: one small neural surrogate per test condition, trained on 240 PyBaMM runs and tested on 60 unseen ones; held-out fade error RMS 0.03% (noise 0.15%). Known-truth gates: 3 of 3 cells (SEI-heavy, plating-heavy, mixed) recovered, each picking the cold test. Posterior: exact grid over the two dials, flat prior; correlation {fs['corr']}. Tests ranked by the 95% spread of predicted end-of-test fade divided by noise: cold {ct['cold']['spread_over_noise']}×, wait-and-see {ct['longer']['spread_over_noise']}×, hot {ct['hot']['spread_over_noise']}×.")}
+</div></section>''')
+
+B.append(ban("CHAPTER 13", "Opening the envelope", "One cold test, one answer, and the seal broken.") + f'''<div class="story">
+<p>We ran the cold test on the hidden cell and gave MW the result. The family collapsed to a small patch:</p>
+{tiles((f"{at['plating_share_pct'][0]:.0f}–{at['plating_share_pct'][2]:.0f}%", "of the damage is plating: MW's call after one cold test"), (f"{at['fade_at_150_cycles_pct'][0]:.2f}–{at['fade_at_150_cycles_pct'][2]:.2f}%", "fade at 150 cycles: the warranty number, now tight"), (f"{tr['plating_share_pct']:.0f}%", "the sealed answer: inside MW's call"))}
+{fig("fig/battery_family.png", "Left: what the first weeks allowed, a whole band of ageing mixes. Right: after one cold test. The star is the sealed answer, added only after the envelope was opened.")}
+{fig("fig/battery_share.png", "How much of the damage is plating? From the first weeks, anywhere from half to most. After one cold test, MW's call, and the sealed answer inside it.", 85)}
+<p>The fingerprint matched, so the answer was never changed. The hidden cell was about <b>{tr['plating_share_pct']:.0f}% plating</b>, right inside MW's call. Every hidden setting landed inside MW's range.</p>
+{quote("Same trick as 1915. A family first, then the one test that decides, then one answer, called before the envelope was opened.")}
+<h2>What a battery business gets from this</h2>
+{tiles(("Earlier", "Know whether a new cell is plating after one targeted test, not after months of waiting"), ("Cheaper", "Run the test that decides, skip the ones that don't"), ("Safer", "Catch plating before fast-charge specs and warranties are signed"))}
+{dev(f"After the cold test: SEI dial {at['sei']}, plating dial {at['pl']} (2.5%, 50%, 97.5%). Sealed truth: SEI {tr['sei']}, plating {tr['pl']}, plating share {tr['plating_share_pct']}%. Fingerprint check: {BR['reveal']['fingerprint_matches']}. All numbers in BLIND_BATTERY/results.json.")}
+</div></section>''')
+
+B.append(part("PART 5", "Why it matters", "Most of science and engineering is a family problem."))
+
+B.append(ban("CHAPTER 14", "Why the family is the real discovery", "A single answer can fool you. A family can't.") + f'''<div class="story">
 <p>Most computer methods for finding laws from data hand you <b>one</b> equation. Give them the 1915 sky and they would pick one point on the line, maybe Einstein's, maybe not, and announce it with confidence. Nothing in the answer would warn you that a whole family fits just as well.</p>
 <p>MW hands you the family. That turns out to be far more useful:</p>
 {tiles(("Honest", "It shows what the data has settled and what it hasn't"), ("Next step", "It tells you which experiment to run next, and which are a waste of money"), ("Clues", "It sorts real discoveries (Mercury) from data problems (Mars)"), ("One", "As new data arrives, the family shrinks until one law is left"))}
 {quote("Science has always moved from a family of theories to one theory, one experiment at a time. MW makes that journey visible, and fast.")}
 <h2>Beyond Einstein</h2>
 <p>The same move works anywhere the law is only partly known and experiments are expensive:</p>
-<p><b>New batteries.</b> For a new chemistry, nobody yet knows exactly how it ages. MW can find the family of ageing laws that fit the first weeks of testing, and say which test splits the family, before months of lab time are spent.</p>
+<p><b>New batteries.</b> Not a promise: Part 4 did it, blind. From the first weeks of data, MW found the family of ageing mixes, picked the one test that splits it, and called the plating share before the envelope was opened. For any new cell or chemistry, that means the right test first, and months of lab time saved.</p>
 <p><b>Failures in the field.</b> When a machine misbehaves, several causes may fit the data. The family shows them all, and the measurement that tells them apart.</p>
 <p><b>New materials, new physics.</b> Wherever scientists face a crowd of candidate theories, MW shows the family and the experiment that thins the crowd.</p>
 </div></section>''')
 
-B.append(ban("CHAPTER 11", "Try it yourself", "Open code, a laptop, 40 minutes.") + f'''<div class="story">
+B.append(ban("CHAPTER 15", "Try it yourself", "Open code, a laptop, 40 minutes.") + f'''<div class="story">
 <p>Everything in this book is open source and reproducible. No supercomputer, no GPU, no physics PhD needed to run it.</p>
 {dev("Clone, install, run. Every number in this book is printed by the run, and saved in results.json.", CODE)}
 <p>You will watch MW fly the planets, pull out Einstein's formula, find the family, and collapse it to one survivor, with every number printed as it goes.</p>
 {dev("Where the numbers come from: Newcomb's 1895 values as printed in A. Einstein, <i>Erklärung der Perihelbewegung des Merkur</i>, Prussian Academy, 18 November 1915 · The 1919 eclipse: Dyson, Eddington &amp; Davidson, Phil. Trans. R. Soc. A 220 (1920) · Cassini: Bertotti, Iess &amp; Tortora, Nature 425 (2003) · The family of field equations: Damour &amp; Esposito-Farèse (1992) · Lovelock's theorem: J. Math. Phys. 12 (1971) · The MW framework: Modak &amp; Walawalkar, Zenodo DOI 10.5281/zenodo.19304813.")}
 <h2>Read next</h2>
 <p><b><i>MW: A New Mathematical Solver</i></b> (MW_Solver_Edition3.pdf, in this repository). The other half of the story: when the law is known, MW learns the shape of every valid state once and answers in a blink on an ordinary CPU, from battery health in production to radio signals, quantum circuits and quantum gravity.</p>
-{good("THE WHOLE BOOK IN ONE LINE", "Four numbers from 1895 gave MW a family of Einstein-like universes; MW pointed at the eclipse; the eclipse and Cassini left one survivor: Einstein.")}
+{good("THE WHOLE BOOK IN ONE LINE", "Four numbers from 1895 gave MW a family of Einstein-like universes; MW pointed at the eclipse; the eclipse and Cassini left one survivor: Einstein. Then, blind on a battery, MW called the hidden plating share before the envelope was opened, and got it right.")}
 </div></section>''')
 
 BODY = re.sub(r"\bMW\b(?!\*)", "MW*", "".join(B))
