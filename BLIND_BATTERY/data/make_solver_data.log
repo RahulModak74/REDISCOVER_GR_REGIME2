@@ -1,0 +1,35 @@
+WARNING:2026-12-11 17:58:16,266:jax._src.xla_bridge:794: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+/usr/lib/python3/dist-packages/paramiko/pkey.py:82: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  "cipher": algorithms.TripleDES,
+/usr/lib/python3/dist-packages/paramiko/transport.py:261: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  "class": algorithms.TripleDES,
+/home/rahul/.local/lib/python3.10/site-packages/scipy/stats/_qmc.py:993: UserWarning: The balance properties of Sobol' points require n to be a power of 2.
+  sample = self._random(n, workers=workers)
+/usr/lib/python3.10/multiprocessing/popen_fork.py:66: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = os.fork()
+0/1212 16s
+50/1212 243s
+100/1212 504s
+150/1212 793s
+200/1212 1117s
+250/1212 1372s
+300/1212 1623s
+350/1212 1776s
+400/1212 1901s
+450/1212 2030s
+500/1212 2153s
+550/1212 2265s
+600/1212 2382s
+650/1212 2464s
+700/1212 2541s
+750/1212 2618s
+800/1212 2697s
+850/1212 2771s
+900/1212 2853s
+950/1212 2945s
+1000/1212 3046s
+1050/1212 3145s
+1100/1212 3245s
+1150/1212 3342s
+1200/1212 3432s
+done 3452.3463299274445

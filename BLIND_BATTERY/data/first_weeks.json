@@ -1,0 +1,29 @@
+{
+ "condition": "first_weeks",
+ "label": "25 \u00b0C, 1C charge: the ordinary first-weeks test",
+ "cycles": [
+  5,
+  10,
+  15,
+  20,
+  25,
+  30,
+  35,
+  40,
+  45,
+  50
+ ],
+ "fade_pct": [
+  0.779,
+  1.404,
+  1.639,
+  1.988,
+  1.951,
+  2.815,
+  2.939,
+  3.174,
+  3.325,
+  3.49
+ ],
+ "noise_pct": 0.15
+}
