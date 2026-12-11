@@ -6,6 +6,7 @@
 
 📘 **Read the book:** [*Rediscovering General Relativity*](Rediscovering_General_Relativity_MW_Book.pdf) (17 pages, for everyone)
 📗 **And its companion:** [*MW\*: A New Mathematical Solver*](MW_Solver_Edition3.pdf), MW\* when the law is already known: batteries, radio, quantum, on ordinary CPUs
+📙 **And for robots:** [*MW\* Robotics: Distilled Student Policy and Porting to New Robots*](MW_Robotics.pdf), a 4.7 MB student policy on a CPU, moved onto new humanoids by calculation
 
 ![From a family of universes to one survivor](book_src/fig/family_to_one.png)
 
