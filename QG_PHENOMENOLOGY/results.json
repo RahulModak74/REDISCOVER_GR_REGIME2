@@ -1,0 +1,603 @@
+{
+ "claim": "a mathematical family consistent with published bounds, and the observation that best splits it; not a physical theory",
+ "gates": {
+  "G1_stable_law_decoherence": {
+   "nu=0.5": {
+    "predicted_-log_coherence": 1.0,
+    "exact": 1.0004
+   },
+   "nu=0.8": {
+    "predicted_-log_coherence": 1.0,
+    "exact": 1.00001
+   },
+   "nu=1.0": {
+    "predicted_-log_coherence": 1.0,
+    "exact": 1.0
+   },
+   "nu=1.5": {
+    "predicted_-log_coherence": 1.0,
+    "exact": 0.99921
+   },
+   "monte_carlo_nu=0.8": {
+    "cells": 285,
+    "paths": 4000,
+    "predicted": 1.0004,
+    "measured": 1.0132
+   },
+   "pass": true
+  },
+  "G2_information_gain_estimator": {
+   "k=1": {
+    "exact": 0.5,
+    "estimated": 0.508
+   },
+   "k=3": {
+    "exact": 1.661,
+    "estimated": 1.709
+   },
+   "k=10": {
+    "exact": 3.329,
+    "estimated": 3.331
+   },
+   "pass": true
+  },
+  "G3_bound_encoding": {
+   "member_on_LHAASO_limit_u": 1.6449,
+   "expected": 1.6449,
+   "pass": true
+  }
+ },
+ "family_map": {
+  "linear_dispersion": {
+   "Moyal": "absent (xi1 = 0): unconstrained by time of flight",
+   "kappa_type_xi1_max": 0.1,
+   "kappa_decades_below_natural": 1.0,
+   "EFT_type_xi1_max": 5.3e-14,
+   "EFT_decades_below_natural": 13.28
+  },
+  "quadratic_dispersion": {
+   "xi2_max": 278000000000000.0,
+   "decades_of_room_above_natural": 14.44
+  },
+  "non_commutativity_canonical": {
+   "lambda_theta_max": 1.49e+30,
+   "decades_of_room_above_natural": 30.17,
+   "Lambda_NC_natural_GeV": 1.22e+19,
+   "Lambda_NC_min_GeV": 10000.0
+  },
+  "decoherence_zeta_max_by_nu": [
+   {
+    "nu": 0.5,
+    "n_D": 0.5,
+    "log10_zeta_max": -35.03,
+    "log10_kick_scale_max": -69.86
+   },
+   {
+    "nu": 0.8,
+    "n_D": 0.8,
+    "log10_zeta_max": -30.41,
+    "log10_kick_scale_max": -37.95
+   },
+   {
+    "nu": 1.0,
+    "n_D": 1.0,
+    "log10_zeta_max": -27.34,
+    "log10_kick_scale_max": -27.34
+   },
+   {
+    "nu": 1.5,
+    "n_D": 1.5,
+    "log10_zeta_max": -20.7,
+    "log10_kick_scale_max": -13.98
+   },
+   {
+    "nu": 2.0,
+    "n_D": 2.0,
+    "log10_zeta_max": -14.05
+   },
+   {
+    "nu": 3.0,
+    "n_D": 2.0,
+    "log10_zeta_max": -14.05
+   }
+  ],
+  "curvature_term_beta": {
+   "R_lP2_Earth_rock": 2.7e-92,
+   "R_lP2_neutron_star_core": 2.4e-78,
+   "reading": "beta multiplies R*l_P^2 <= 1e-80: no foreseeable observation sees it"
+  }
+ },
+ "posterior": {
+  "nat=5": {
+   "effective_samples": 492,
+   "branch_posterior": {
+    "Moyal (canonical theta)": 0.655,
+    "kappa-type (universal linear)": 0.342,
+    "EFT-type (birefringent linear)": 0.003
+   },
+   "P(nu<2) heavy-tail discreteness": {
+    "prior": 0.46,
+    "posterior": 0.06
+   },
+   "P(nu<1)": {
+    "prior": 0.189,
+    "posterior": 0.0
+   },
+   "experiment_ranking": {
+    "k=3": {
+     "grb_tof_linear": {
+      "bits_all_PCE_lower_bound": 0.087,
+      "bits_branch": 0.016,
+      "bits_nu_class": -0.0
+     },
+     "grb_tof_quadratic": {
+      "bits_all_PCE_lower_bound": -0.0,
+      "bits_branch": 0.0,
+      "bits_nu_class": -0.0
+     },
+     "grb_polarization": {
+      "bits_all_PCE_lower_bound": 0.002,
+      "bits_branch": 0.001,
+      "bits_nu_class": 0.0
+     },
+     "nu_decoherence": {
+      "bits_all_PCE_lower_bound": 0.565,
+      "bits_branch": 0.006,
+      "bits_nu_class": -0.001
+     },
+     "clock_noncommutative": {
+      "bits_all_PCE_lower_bound": 0.0,
+      "bits_branch": 0.0,
+      "bits_nu_class": -0.0
+     },
+     "nu_decoherence_two_energy": {
+      "bits_all_PCE_lower_bound": 1.422,
+      "bits_branch": 0.017,
+      "bits_nu_class": 0.007
+     }
+    },
+    "k=10": {
+     "grb_tof_linear": {
+      "bits_all_PCE_lower_bound": 0.243,
+      "bits_branch": 0.046,
+      "bits_nu_class": 0.003
+     },
+     "grb_tof_quadratic": {
+      "bits_all_PCE_lower_bound": 0.0,
+      "bits_branch": -0.0,
+      "bits_nu_class": 0.0
+     },
+     "grb_polarization": {
+      "bits_all_PCE_lower_bound": 0.006,
+      "bits_branch": 0.006,
+      "bits_nu_class": 0.0
+     },
+     "nu_decoherence": {
+      "bits_all_PCE_lower_bound": 1.515,
+      "bits_branch": 0.018,
+      "bits_nu_class": 0.004
+     },
+     "clock_noncommutative": {
+      "bits_all_PCE_lower_bound": 0.0,
+      "bits_branch": 0.0,
+      "bits_nu_class": 0.0
+     },
+     "nu_decoherence_two_energy": {
+      "bits_all_PCE_lower_bound": 2.582,
+      "bits_branch": 0.044,
+      "bits_nu_class": 0.018
+     }
+    },
+    "k=100": {
+     "grb_tof_linear": {
+      "bits_all_PCE_lower_bound": 0.758,
+      "bits_branch": 0.17,
+      "bits_nu_class": 0.011
+     },
+     "grb_tof_quadratic": {
+      "bits_all_PCE_lower_bound": -0.0,
+      "bits_branch": 0.0,
+      "bits_nu_class": -0.0
+     },
+     "grb_polarization": {
+      "bits_all_PCE_lower_bound": 0.03,
+      "bits_branch": 0.009,
+      "bits_nu_class": 0.001
+     },
+     "nu_decoherence": {
+      "bits_all_PCE_lower_bound": 3.818,
+      "bits_branch": 0.096,
+      "bits_nu_class": 0.031
+     },
+     "clock_noncommutative": {
+      "bits_all_PCE_lower_bound": 0.0,
+      "bits_branch": -0.0,
+      "bits_nu_class": -0.0
+     },
+     "nu_decoherence_two_energy": {
+      "bits_all_PCE_lower_bound": 5.06,
+      "bits_branch": 0.201,
+      "bits_nu_class": 0.101
+     }
+    }
+   },
+   "winner_by_k": {
+    "k=3": "nu_decoherence_two_energy",
+    "k=10": "nu_decoherence_two_energy",
+    "k=100": "nu_decoherence_two_energy"
+   }
+  },
+  "nat=10": {
+   "effective_samples": 8368,
+   "branch_posterior": {
+    "Moyal (canonical theta)": 0.554,
+    "kappa-type (universal linear)": 0.373,
+    "EFT-type (birefringent linear)": 0.073
+   },
+   "P(nu<2) heavy-tail discreteness": {
+    "prior": 0.459,
+    "posterior": 0.149
+   },
+   "P(nu<1)": {
+    "prior": 0.19,
+    "posterior": 0.003
+   },
+   "experiment_ranking": {
+    "k=3": {
+     "grb_tof_linear": {
+      "bits_all_PCE_lower_bound": 0.049,
+      "bits_branch": 0.006,
+      "bits_nu_class": 0.001
+     },
+     "grb_tof_quadratic": {
+      "bits_all_PCE_lower_bound": 0.0,
+      "bits_branch": -0.0,
+      "bits_nu_class": 0.0
+     },
+     "grb_polarization": {
+      "bits_all_PCE_lower_bound": 0.034,
+      "bits_branch": 0.003,
+      "bits_nu_class": 0.0
+     },
+     "nu_decoherence": {
+      "bits_all_PCE_lower_bound": 0.251,
+      "bits_branch": 0.001,
+      "bits_nu_class": 0.0
+     },
+     "clock_noncommutative": {
+      "bits_all_PCE_lower_bound": -0.0,
+      "bits_branch": -0.0,
+      "bits_nu_class": 0.0
+     },
+     "nu_decoherence_two_energy": {
+      "bits_all_PCE_lower_bound": 0.747,
+      "bits_branch": 0.004,
+      "bits_nu_class": 0.004
+     }
+    },
+    "k=10": {
+     "grb_tof_linear": {
+      "bits_all_PCE_lower_bound": 0.201,
+      "bits_branch": 0.03,
+      "bits_nu_class": 0.001
+     },
+     "grb_tof_quadratic": {
+      "bits_all_PCE_lower_bound": -0.0,
+      "bits_branch": 0.0,
+      "bits_nu_class": 0.0
+     },
+     "grb_polarization": {
+      "bits_all_PCE_lower_bound": 0.086,
+      "bits_branch": 0.024,
+      "bits_nu_class": 0.0
+     },
+     "nu_decoherence": {
+      "bits_all_PCE_lower_bound": 0.73,
+      "bits_branch": 0.002,
+      "bits_nu_class": 0.002
+     },
+     "clock_noncommutative": {
+      "bits_all_PCE_lower_bound": -0.0,
+      "bits_branch": -0.0,
+      "bits_nu_class": 0.0
+     },
+     "nu_decoherence_two_energy": {
+      "bits_all_PCE_lower_bound": 1.398,
+      "bits_branch": 0.012,
+      "bits_nu_class": 0.009
+     }
+    },
+    "k=100": {
+     "grb_tof_linear": {
+      "bits_all_PCE_lower_bound": 0.493,
+      "bits_branch": 0.084,
+      "bits_nu_class": 0.004
+     },
+     "grb_tof_quadratic": {
+      "bits_all_PCE_lower_bound": -0.0,
+      "bits_branch": 0.0,
+      "bits_nu_class": 0.0
+     },
+     "grb_polarization": {
+      "bits_all_PCE_lower_bound": 0.169,
+      "bits_branch": 0.077,
+      "bits_nu_class": 0.005
+     },
+     "nu_decoherence": {
+      "bits_all_PCE_lower_bound": 2.11,
+      "bits_branch": 0.024,
+      "bits_nu_class": 0.018
+     },
+     "clock_noncommutative": {
+      "bits_all_PCE_lower_bound": -0.0,
+      "bits_branch": -0.0,
+      "bits_nu_class": -0.0
+     },
+     "nu_decoherence_two_energy": {
+      "bits_all_PCE_lower_bound": 2.876,
+      "bits_branch": 0.065,
+      "bits_nu_class": 0.063
+     }
+    }
+   },
+   "winner_by_k": {
+    "k=3": "nu_decoherence_two_energy",
+    "k=10": "nu_decoherence_two_energy",
+    "k=100": "nu_decoherence_two_energy"
+   }
+  },
+  "nat=20": {
+   "effective_samples": 184069,
+   "branch_posterior": {
+    "Moyal (canonical theta)": 0.45,
+    "kappa-type (universal linear)": 0.361,
+    "EFT-type (birefringent linear)": 0.189
+   },
+   "P(nu<2) heavy-tail discreteness": {
+    "prior": 0.46,
+    "posterior": 0.283
+   },
+   "P(nu<1)": {
+    "prior": 0.19,
+    "posterior": 0.054
+   },
+   "experiment_ranking": {
+    "k=3": {
+     "grb_tof_linear": {
+      "bits_all_PCE_lower_bound": 0.027,
+      "bits_branch": -0.0,
+      "bits_nu_class": 0.0
+     },
+     "grb_tof_quadratic": {
+      "bits_all_PCE_lower_bound": 0.0,
+      "bits_branch": 0.0,
+      "bits_nu_class": 0.0
+     },
+     "grb_polarization": {
+      "bits_all_PCE_lower_bound": 0.024,
+      "bits_branch": 0.003,
+      "bits_nu_class": -0.0
+     },
+     "nu_decoherence": {
+      "bits_all_PCE_lower_bound": 0.118,
+      "bits_branch": 0.002,
+      "bits_nu_class": 0.001
+     },
+     "clock_noncommutative": {
+      "bits_all_PCE_lower_bound": -0.0,
+      "bits_branch": -0.0,
+      "bits_nu_class": -0.0
+     },
+     "nu_decoherence_two_energy": {
+      "bits_all_PCE_lower_bound": 0.399,
+      "bits_branch": 0.009,
+      "bits_nu_class": 0.01
+     }
+    },
+    "k=10": {
+     "grb_tof_linear": {
+      "bits_all_PCE_lower_bound": 0.089,
+      "bits_branch": 0.01,
+      "bits_nu_class": 0.001
+     },
+     "grb_tof_quadratic": {
+      "bits_all_PCE_lower_bound": 0.0,
+      "bits_branch": -0.0,
+      "bits_nu_class": 0.0
+     },
+     "grb_polarization": {
+      "bits_all_PCE_lower_bound": 0.078,
+      "bits_branch": 0.016,
+      "bits_nu_class": -0.0
+     },
+     "nu_decoherence": {
+      "bits_all_PCE_lower_bound": 0.397,
+      "bits_branch": 0.002,
+      "bits_nu_class": 0.0
+     },
+     "clock_noncommutative": {
+      "bits_all_PCE_lower_bound": 0.0,
+      "bits_branch": -0.0,
+      "bits_nu_class": -0.0
+     },
+     "nu_decoherence_two_energy": {
+      "bits_all_PCE_lower_bound": 0.781,
+      "bits_branch": 0.017,
+      "bits_nu_class": 0.019
+     }
+    },
+    "k=100": {
+     "grb_tof_linear": {
+      "bits_all_PCE_lower_bound": 0.223,
+      "bits_branch": 0.029,
+      "bits_nu_class": 0.005
+     },
+     "grb_tof_quadratic": {
+      "bits_all_PCE_lower_bound": -0.0,
+      "bits_branch": -0.0,
+      "bits_nu_class": -0.0
+     },
+     "grb_polarization": {
+      "bits_all_PCE_lower_bound": 0.187,
+      "bits_branch": 0.042,
+      "bits_nu_class": 0.007
+     },
+     "nu_decoherence": {
+      "bits_all_PCE_lower_bound": 1.028,
+      "bits_branch": 0.019,
+      "bits_nu_class": 0.014
+     },
+     "clock_noncommutative": {
+      "bits_all_PCE_lower_bound": -0.0,
+      "bits_branch": -0.0,
+      "bits_nu_class": -0.0
+     },
+     "nu_decoherence_two_energy": {
+      "bits_all_PCE_lower_bound": 1.44,
+      "bits_branch": 0.069,
+      "bits_nu_class": 0.074
+     }
+    }
+   },
+   "winner_by_k": {
+    "k=3": "nu_decoherence_two_energy",
+    "k=10": "nu_decoherence_two_energy",
+    "k=100": "nu_decoherence_two_energy"
+   }
+  },
+  "flat": {
+   "effective_samples": 1642879,
+   "branch_posterior": {
+    "Moyal (canonical theta)": 0.382,
+    "kappa-type (universal linear)": 0.345,
+    "EFT-type (birefringent linear)": 0.273
+   },
+   "P(nu<2) heavy-tail discreteness": {
+    "prior": 0.459,
+    "posterior": 0.388
+   },
+   "P(nu<1)": {
+    "prior": 0.189,
+    "posterior": 0.127
+   },
+   "experiment_ranking": {
+    "k=3": {
+     "grb_tof_linear": {
+      "bits_all_PCE_lower_bound": 0.006,
+      "bits_branch": 0.001,
+      "bits_nu_class": 0.0
+     },
+     "grb_tof_quadratic": {
+      "bits_all_PCE_lower_bound": -0.0,
+      "bits_branch": 0.0,
+      "bits_nu_class": 0.0
+     },
+     "grb_polarization": {
+      "bits_all_PCE_lower_bound": 0.012,
+      "bits_branch": 0.002,
+      "bits_nu_class": 0.001
+     },
+     "nu_decoherence": {
+      "bits_all_PCE_lower_bound": 0.069,
+      "bits_branch": 0.0,
+      "bits_nu_class": -0.0
+     },
+     "clock_noncommutative": {
+      "bits_all_PCE_lower_bound": 0.0,
+      "bits_branch": -0.0,
+      "bits_nu_class": -0.0
+     },
+     "nu_decoherence_two_energy": {
+      "bits_all_PCE_lower_bound": 0.151,
+      "bits_branch": 0.004,
+      "bits_nu_class": 0.007
+     }
+    },
+    "k=10": {
+     "grb_tof_linear": {
+      "bits_all_PCE_lower_bound": 0.041,
+      "bits_branch": 0.005,
+      "bits_nu_class": 0.0
+     },
+     "grb_tof_quadratic": {
+      "bits_all_PCE_lower_bound": -0.0,
+      "bits_branch": -0.0,
+      "bits_nu_class": -0.0
+     },
+     "grb_polarization": {
+      "bits_all_PCE_lower_bound": 0.042,
+      "bits_branch": 0.005,
+      "bits_nu_class": 0.001
+     },
+     "nu_decoherence": {
+      "bits_all_PCE_lower_bound": 0.167,
+      "bits_branch": 0.003,
+      "bits_nu_class": 0.002
+     },
+     "clock_noncommutative": {
+      "bits_all_PCE_lower_bound": 0.0,
+      "bits_branch": -0.0,
+      "bits_nu_class": -0.0
+     },
+     "nu_decoherence_two_energy": {
+      "bits_all_PCE_lower_bound": 0.334,
+      "bits_branch": 0.015,
+      "bits_nu_class": 0.011
+     }
+    },
+    "k=100": {
+     "grb_tof_linear": {
+      "bits_all_PCE_lower_bound": 0.139,
+      "bits_branch": 0.015,
+      "bits_nu_class": 0.004
+     },
+     "grb_tof_quadratic": {
+      "bits_all_PCE_lower_bound": 0.0,
+      "bits_branch": -0.0,
+      "bits_nu_class": 0.0
+     },
+     "grb_polarization": {
+      "bits_all_PCE_lower_bound": 0.104,
+      "bits_branch": 0.019,
+      "bits_nu_class": 0.005
+     },
+     "nu_decoherence": {
+      "bits_all_PCE_lower_bound": 0.444,
+      "bits_branch": 0.013,
+      "bits_nu_class": 0.007
+     },
+     "clock_noncommutative": {
+      "bits_all_PCE_lower_bound": 0.0,
+      "bits_branch": -0.0,
+      "bits_nu_class": -0.0
+     },
+     "nu_decoherence_two_energy": {
+      "bits_all_PCE_lower_bound": 0.65,
+      "bits_branch": 0.036,
+      "bits_nu_class": 0.03
+     }
+    }
+   },
+   "winner_by_k": {
+    "k=3": "nu_decoherence_two_energy",
+    "k=10": "nu_decoherence_two_energy",
+    "k=100": "nu_decoherence_two_energy"
+   }
+  }
+ },
+ "experiments": {
+  "grb_tof_linear": "TeV photon arrival times from GRBs / AGN flares, linear term (CTAO, LHAASO)",
+  "grb_tof_quadratic": "same photons, quadratic term",
+  "grb_polarization": "GRB polarimetry (birefringence)",
+  "nu_decoherence": "neutrino oscillation coherence at TeV-PeV (IceCube-Gen2, KM3NeT)",
+  "clock_noncommutative": "next-generation optical / nuclear clock comparisons",
+  "nu_decoherence_two_energy": "neutrino coherence at 10 TeV AND 100 TeV (energy slope = nu); assumed design, see notes"
+ },
+ "notes": [
+  "k = assumed common sensitivity gain over today's bound for every experiment (no instrument forecast is cited)",
+  "posterior rankings depend on the prior; the family map above does not",
+  "kappa-type and EFT branches are treated as clock-silent; the Moyal branch has no linear term",
+  "TOF linear and quadratic come from the same photons; they are ranked separately to show which term carries the information",
+  "nu_decoherence_two_energy is an assumed design (10 TeV + 100 TeV at today's n=0 damping sensitivity), used only to show which observable reads nu"
+ ]
+}

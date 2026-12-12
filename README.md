@@ -57,6 +57,19 @@ Einstein's answer was known in advance. So we ran the same trick **blind**, on a
 
 The hidden cell is simulated in PyBaMM, the open-source battery simulator, so MW\* is judged by an independent physics engine. Everything is in [`BLIND_BATTERY/`](BLIND_BATTERY).
 
+## Then we pointed it at quantum gravity 🌌
+
+*MW\*: A New Mathematical Solver* (Edition 3) holds General Relativity and quantum mechanics on one manifold. That is a **mathematical result, not a physical theory**. So we asked the Regime 2 question of it: if its rules leaked into the everyday world, what would we see, what has the real sky already ruled out, and which one measurement splits what is left?
+
+| | |
+|---|---|
+| **The family** | Three branches of possible worlds, built from the manifold's own rules: light whose speed shifts with energy, fuzzy spacetime that clocks could feel, and neutrinos losing their quantum rhythm |
+| **What the sky says** | Published gamma-ray-burst, IceCube and atomic-clock bounds: clocks leave 30 decades of room; one branch sits **one decade** from detection; neutrino decoherence must be **14–30 decades** below its natural size |
+| **The new link** | The manifold's heavy-tailed rule (ν) becomes a measurable number: decoherence grows as energy^ν |
+| **The deciding observable** | Neutrino coherence at **10 vs 100 TeV**: heavy-tailed world **6.3×**, Gaussian world **100×**. First in all 12 prior/sensitivity settings |
+
+Everything is in [`QG_PHENOMENOLOGY/`](QG_PHENOMENOLOGY), with every bound cited to its paper.
+
 ## Why the family is the real discovery
 
 Most computer methods hand you **one** equation and sound sure about it. Give them the 1915 sky and they would pick one point in the family, maybe Einstein's, maybe not, with no warning that others fit just as well.
