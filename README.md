@@ -4,8 +4,8 @@
 
 > **\*MW = Modak–Walawalkar framework.** Every "MW\*" in this repo means the Modak–Walawalkar framework, by Rahul Modak and Dr Rahul Walawalkar.
 
-📘 **Read the book:** [*Rediscovering General Relativity*](Rediscovering_General_Relativity_MW_Book.pdf) (23 pages, for everyone)
-📗 **And its companion:** [*MW\*: A New Mathematical Solver*](MW_Solver_Edition3.pdf), MW\* when the law is already known: batteries, radio, quantum, on ordinary CPUs
+📗 **Start here:** [*MW\*: A New Mathematical Solver*](MW_Solver_Edition3.pdf), MW\* when the law is already known: batteries, radio, quantum, on ordinary CPUs
+📘 **This repository's book:** [*Rediscovering General Relativity*](Rediscovering_General_Relativity_MW_Book.pdf) (23 pages, for everyone)
 📙 **And for robots:** [*MW\* Robotics: Distilled Student Policy and Porting to New Robots*](MW_Robotics.pdf), a 4.7 MB student policy on a CPU, moved onto new humanoids by calculation  
 📕 **And at GR's edges:** [*General Relativity Frontier*](General_Relativity_Frontier_MW_Book.pdf), a VAE with Einstein's equations as priors pushed toward tunnels, warp bubbles, time and light, every result priced exactly by GR and presented as is ([MW_GR_FRONTIERS](https://github.com/RahulModak74/MW_GR_FRONTIERS))
 
