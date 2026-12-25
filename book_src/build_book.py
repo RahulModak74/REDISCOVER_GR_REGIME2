@@ -48,7 +48,7 @@ B.append(f'''<section class="cover"><div class="logo"><img src="logo.png"></div>
 <div class="auth">Rahul Modak<br>Dr Rahul Walawalkar<span>Co-developers of the Modak–Walawalkar (MW) framework · Bayesian Cybersecurity</span></div>
 <div class="repos"><div class="rt">RUN IT YOURSELF · open code, a laptop, 40 minutes</div><table>
 <tr><td class="lk">This book and its code</td><td><a href="https://{REPO}">{REPO}</a></td></tr>
-<tr><td class="lk">Companion book</td><td><a href="https://{REPO}/blob/master/MW_Solver_Edition3.pdf">MW: A New Mathematical Solver (MW_Solver_Edition3.pdf)</a></td></tr>
+<tr><td class="lk">Companion book</td><td><a href="https://{REPO}/blob/master/MW_Solver_Edition4.pdf">MW: A New Mathematical Solver (MW_Solver_Edition4.pdf)</a></td></tr>
 <tr><td class="lk">The MW framework</td><td><a href="https://github.com/RahulModak74/MW_Geometric_Intelligence">github.com/RahulModak74/MW_Geometric_Intelligence</a></td></tr>
 <tr><td class="lk">Quantum gravity with MW</td><td><a href="https://github.com/RahulModak74/QUANTUM_GRAVITY_WITH_MW">github.com/RahulModak74/QUANTUM_GRAVITY_WITH_MW</a></td></tr></table></div>
 <div class="foot">Bayesian Cybersecurity Pvt Ltd, Thane · December 2026</div><div class="circle"></div></section>''')
@@ -220,7 +220,7 @@ B.append(ban("CHAPTER 15", "Try it yourself", "Open code, a laptop, 40 minutes."
 <p>You will watch MW fly the planets, pull out Einstein's formula, find the family, and collapse it to one survivor, with every number printed as it goes.</p>
 {dev("Where the numbers come from: Newcomb's 1895 values as printed in A. Einstein, <i>Erklärung der Perihelbewegung des Merkur</i>, Prussian Academy, 18 November 1915 · The 1919 eclipse: Dyson, Eddington &amp; Davidson, Phil. Trans. R. Soc. A 220 (1920) · Cassini: Bertotti, Iess &amp; Tortora, Nature 425 (2003) · The family of field equations: Damour &amp; Esposito-Farèse (1992) · Lovelock's theorem: J. Math. Phys. 12 (1971) · The MW framework: Modak &amp; Walawalkar, Zenodo DOI 10.5281/zenodo.19304813.")}
 <h2>Read next</h2>
-<p><b><i>MW: A New Mathematical Solver</i></b> (MW_Solver_Edition3.pdf, in this repository). The other half of the story: when the law is known, MW learns the shape of every valid state once and answers in a blink on an ordinary CPU, from battery health in production to radio signals, quantum circuits and quantum gravity.</p>
+<p><b><i>MW: A New Mathematical Solver</i></b> (MW_Solver_Edition4.pdf, in this repository). The other half of the story: when the law is known, MW learns the shape of every valid state once and answers in a blink on an ordinary CPU, from battery health in production to radio signals, quantum circuits and quantum gravity.</p>
 {good("THE WHOLE BOOK IN ONE LINE", "Four numbers from 1895 gave MW a family of Einstein-like universes; MW pointed at the eclipse; the eclipse and Cassini left one survivor: Einstein. Then, blind on a battery, MW called the hidden plating share before the envelope was opened, and got it right.")}
 </div></section>''')
 
