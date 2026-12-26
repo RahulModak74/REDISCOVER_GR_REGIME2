@@ -4,7 +4,7 @@
 
 ### The bridge from Regime 1 to Regime 2
 
-*MW\*: A New Mathematical Solver* (Edition 5, chapters 14–15) built one manifold that holds General Relativity and quantum mechanics together. That is a **mathematical result, not a physical theory**, and it stays one here.
+*MW\*: A New Mathematical Solver* (Edition 5, chapters 28–29) built one manifold that holds General Relativity and quantum mechanics together. That is a **mathematical result, not a physical theory**, and it stays one here.
 
 This folder asks the Regime 2 question of it: **if the manifold's rules leaked into the everyday world, what would we see, which of those possibilities does the real sky already rule out, and which single measurement would split what is left?**
 
@@ -83,4 +83,4 @@ Dictionary:
 - The κ-type and polarization branches are treated as clock-silent.
 - At s = 5 only 492 effective samples remain. Its rankings agree with the other priors.
 
-The curvature term β·R·ℓ_P² from Edition 5, chapter 15 is at most 10⁻⁷⁸ even inside a neutron star, so it is reported and not mapped. The trained decoder weights are not used: the family comes from the manifold's priors, which are what carry over to low energy.
+The curvature term β·R·ℓ_P² from Edition 5, chapter 29 is at most 10⁻⁷⁸ even inside a neutron star, so it is reported and not mapped. The trained decoder weights are not used: the family comes from the manifold's priors, which are what carry over to low energy.
