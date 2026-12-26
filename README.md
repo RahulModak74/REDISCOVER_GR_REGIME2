@@ -6,7 +6,7 @@
 
 📘 **Read the book:** [*Rediscovering General Relativity*](Rediscovering_General_Relativity_MW_Book.pdf) (23 pages, for everyone)
 
-**This is Regime 2: the law is unknown, and MW\* finds it from data.** When the law is already known (Regime 1), MW\* is a fast solver: see [*MW\*: A New Mathematical Solver*](MW_Solver_Edition4.pdf) for batteries, radio and quantum systems on ordinary CPUs.  
+**This is Regime 2: the law is unknown, and MW\* finds it from data.** When the law is already known (Regime 1), MW\* is a fast solver: see [*MW\*: A New Mathematical Solver*](MW_Solver_Edition5.pdf) for batteries, radio and quantum systems on ordinary CPUs.  
 📙 **And for robots:** [*MW\* Robotics: Distilled Student Policy and Porting to New Robots*](MW_Robotics.pdf), a 4.7 MB student policy on a CPU, moved onto new humanoids by calculation  
 
 🤖 **Using an AI agent?** Point it at **[AGENT.md](AGENT.md)** and give it your problem. An agent can run the workflow end to end for an acceptable solution; human tweaking makes it much sharper.
@@ -62,7 +62,7 @@ The hidden cell is simulated in PyBaMM, the open-source battery simulator, so MW
 
 ## Then we pointed it at quantum gravity 🌌
 
-*MW\*: A New Mathematical Solver* (Edition 4) holds General Relativity and quantum mechanics on one manifold. That is a **mathematical result, not a physical theory**. So we asked the Regime 2 question of it: if its rules leaked into the everyday world, what would we see, what has the real sky already ruled out, and which one measurement splits what is left?
+*MW\*: A New Mathematical Solver* (Edition 5, Part 3) holds General Relativity and quantum mechanics on one manifold. That is a **mathematical result, not a physical theory**. So we asked the Regime 2 question of it: if its rules leaked into the everyday world, what would we see, what has the real sky already ruled out, and which one measurement splits what is left?
 
 | | |
 |---|---|

@@ -4,7 +4,7 @@
 
 ### The bridge from Regime 1 to Regime 2
 
-*MW\*: A New Mathematical Solver* (Edition 3, chapters 11–12) built one manifold that holds General Relativity and quantum mechanics together. That is a **mathematical result, not a physical theory**, and it stays one here.
+*MW\*: A New Mathematical Solver* (Edition 5, chapters 14–15) built one manifold that holds General Relativity and quantum mechanics together. That is a **mathematical result, not a physical theory**, and it stays one here.
 
 This folder asks the Regime 2 question of it: **if the manifold's rules leaked into the everyday world, what would we see, which of those possibilities does the real sky already rule out, and which single measurement would split what is left?**
 
@@ -16,7 +16,7 @@ We did this with Mercury in 1915 (family → the eclipse) and with a battery, bl
 
 The manifold carries two rules that could show up in experiments:
 
-| Rule in the manifold (Edition 3) | What it would look like at low energy | Who measures it |
+| Rule in the manifold (Edition 5) | What it would look like at low energy | Who measures it |
 |---|---|---|
 | **C3** · space and time cannot both be pinned below the Planck area (Δx·Δt ≥ ℓ_P²) | light of different colours travelling at slightly different speeds; a "fuzzy" spacetime that atomic clocks can feel | gamma-ray bursts, atomic clocks |
 | **C6** · rare, heavy-tailed "discreteness events" (Student-t, ν = 0.8) | neutrinos slowly losing their quantum rhythm as they fly | neutrino oscillations |
@@ -83,4 +83,4 @@ Dictionary:
 - The κ-type and polarization branches are treated as clock-silent.
 - At s = 5 only 492 effective samples remain. Its rankings agree with the other priors.
 
-The curvature term β·R·ℓ_P² from the Edition 3 appendix is at most 10⁻⁷⁸ even inside a neutron star, so it is reported and not mapped. The trained decoder weights are not used: the family comes from the manifold's priors, which are what carry over to low energy.
+The curvature term β·R·ℓ_P² from Edition 5, chapter 15 is at most 10⁻⁷⁸ even inside a neutron star, so it is reported and not mapped. The trained decoder weights are not used: the family comes from the manifold's priors, which are what carry over to low energy.
