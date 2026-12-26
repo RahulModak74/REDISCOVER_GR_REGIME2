@@ -4,7 +4,7 @@
 
 > **\*MW = Modak–Walawalkar framework.** Every "MW\*" in this repo means the Modak–Walawalkar framework, by Rahul Modak and Dr Rahul Walawalkar.
 
-📘 **Read the book:** [*Rediscovering General Relativity*](Rediscovering_General_Relativity_MW_Book.pdf) (23 pages, for everyone)
+📘 **Read the book:** [*MW\*: A New Mathematical Solver*, Edition 5](MW_Solver_Edition5.pdf). This rediscovery and the blind battery test are **Part 5 (Chapters 19–20)**, written for everyone
 
 **This is Regime 2: the law is unknown, and MW\* finds it from data.** When the law is already known (Regime 1), MW\* is a fast solver: see [*MW\*: A New Mathematical Solver*](MW_Solver_Edition5.pdf) for batteries, radio and quantum systems on ordinary CPUs.  
 📙 **And for robots:** [*MW\* Robotics: Distilled Student Policy and Porting to New Robots*](MW_Robotics.pdf), a 4.7 MB student policy on a CPU, moved onto new humanoids by calculation  
@@ -122,4 +122,4 @@ python3 run_regime2.py
 
 *Blind battery: PyBaMM OKane2022 (LG M50-type, 5 Ah), SPMe with SEI growth (solvent-diffusion limited) and irreversible plating; dials log10 SEI solvent diffusivity in [−20.6, −18.6], log10 plating rate in [−12, −10]; 1,212 PyBaMM runs; one surrogate per test condition (held-out RMS 0.03% fade vs 0.15% noise); 3/3 known-truth gates; exact grid posterior. Protocol commits: 61fe001 (pre-registration), 6b74e49 (after test), then reveal. Run: `cd BLIND_BATTERY && python3 make_solver_data.py 300 && python3 mw_family.py family && python3 hidden_test.py cold && python3 mw_family.py update cold && python3 reveal.py`.*
 
-*Files: `solver.py`, `data_pre1915.py`, `run_regime2.py`, `make_figure.py`, `results.json`, `run_log.txt`, `samples_{0,1,2}.npy`. Book source: `book_src` (`python3 make_figs.py && python3 build_book.py && python3 render.py $PWD/book.html $PWD/../Rediscovering_General_Relativity_MW_Book.pdf`; needs playwright and Chrome).*
+*Files: `solver.py`, `data_pre1915.py`, `run_regime2.py`, `make_figure.py`, `results.json`, `run_log.txt`, `samples_{0,1,2}.npy`. The story is now Part 5 of *MW\*: A New Mathematical Solver* (Edition 5); `book_src` keeps the source of the earlier standalone book.*
